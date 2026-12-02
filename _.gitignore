@@ -1,0 +1,14 @@
+# Du lieu (nang, va dieu khoan Kaggle khong cho dang lai dataset)
+data/
+*.csv
+*.parquet
+*.zip
+*.npy
+*.pkl
+
+# Moi truong ao va file tam
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
