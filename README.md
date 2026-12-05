@@ -59,10 +59,10 @@ Hoặc chạy trên Google Colab với thư mục Drive chung (xem `EDA_colab.ip
 | Decision Tree | ML truyền thống | Hải Đông | `train_decision_tree.py` | `data/clean` (không scale) |
 | Naive Bayes | ML truyền thống | Tran Nam Nguyen | `train_naive_bayes.py` | `data/clean/*_scaled` |
 | SVM tuyến tính (SGD) | ML truyền thống | AnhNgoc Hoang | `train_linear_svm.py` | `data/clean/*_scaled` |
-| MLP | Deep learning | Nguyễn Tiến Nghĩa | (sẽ bổ sung) | `data/clean/*_scaled` |
-| Autoencoder | Deep learning | Nguyễn Tiến Nghĩa | (sẽ bổ sung) | `data/clean/*_scaled` |
+| MLP | Deep learning | Nguyễn Tiến Nghĩa | `ML.ipynb` | `data/clean/*_scaled` |
+| Autoencoder | Deep learning | Nguyễn Tiến Nghĩa | `ML.ipynb` | `data/clean/*_scaled` |
 
-Mỗi thuật toán đi theo cùng một quy trình: chạy baseline với 3 chiến lược xử lý mất cân bằng (class weight, SMOTE, undersampling), chọn chiến lược tốt nhất theo AUC-ROC trên validation, fine-tune trên validation, rồi đánh giá một lần trên test. Các thuật toán bổ sung dùng chung hàm trong `extra_common.py`, kết quả lưu ở `reports/models/`.
+Các thuật toán ML truyền thống đi theo cùng một quy trình: chạy baseline với 3 chiến lược xử lý mất cân bằng (class weight, SMOTE, undersampling), chọn chiến lược tốt nhất theo AUC-ROC trên validation, fine-tune trên validation, rồi đánh giá một lần trên test. Các thuật toán bổ sung dùng chung hàm trong `extra_common.py`, kết quả lưu ở `reports/models/`. `ML.ipynb` gồm MLP và Autoencoder (`MLPClassifier`, `MLPRegressor` của scikit-learn), chọn ngưỡng theo chi phí trên validation, đánh giá trên test và SHAP cho XGBoost.
 
 ## Quy tắc làm việc với Git
 
