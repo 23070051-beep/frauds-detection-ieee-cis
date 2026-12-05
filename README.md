@@ -49,6 +49,21 @@ Hoặc chạy trên Google Colab với thư mục Drive chung (xem `EDA_colab.ip
 | Nguyễn Tiến Nghĩa | Đánh giá, so sánh, hàm chi phí, SHAP | MLP, Autoencoder, fine-tuning trên validation |
 | AnhNgoc Hoang | Viết báo cáo, tập thuyết trình, họp hỏi đáp thử | Metric trên test, hàm chi phí, chọn ngưỡng, bảng so sánh, SHAP |
 
+## Thuật toán
+
+| Thuật toán | Nhóm | Người phụ trách | File | Dữ liệu dùng |
+|---|---|---|---|---|
+| Logistic Regression | ML truyền thống | Minh Văn | `train_models.py` | `data/clean/*_scaled` |
+| Random Forest | ML truyền thống | Minh Văn | `train_models.py` | `data/clean` (không scale) |
+| XGBoost | ML truyền thống | Minh Văn | `train_models.py` | `data/clean` (không scale) |
+| Decision Tree | ML truyền thống | Hải Đông | `train_decision_tree.py` | `data/clean` (không scale) |
+| Naive Bayes | ML truyền thống | Tran Nam Nguyen | `train_naive_bayes.py` | `data/clean/*_scaled` |
+| SVM tuyến tính (SGD) | ML truyền thống | AnhNgoc Hoang | `train_linear_svm.py` | `data/clean/*_scaled` |
+| MLP | Deep learning | Nguyễn Tiến Nghĩa | (sẽ bổ sung) | `data/clean/*_scaled` |
+| Autoencoder | Deep learning | Nguyễn Tiến Nghĩa | (sẽ bổ sung) | `data/clean/*_scaled` |
+
+Mỗi thuật toán đi theo cùng một quy trình: chạy baseline với 3 chiến lược xử lý mất cân bằng (class weight, SMOTE, undersampling), chọn chiến lược tốt nhất theo AUC-ROC trên validation, fine-tune trên validation, rồi đánh giá một lần trên test. Các thuật toán bổ sung dùng chung hàm trong `extra_common.py`, kết quả lưu ở `reports/models/`.
+
 ## Quy tắc làm việc với Git
 
 - Mỗi người làm trên **nhánh riêng** (ví dụ `tv3-xgboost`), xong thì tạo Pull Request vào `main`.
